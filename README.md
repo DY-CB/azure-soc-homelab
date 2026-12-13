@@ -31,6 +31,8 @@ flowchart LR
 | Group failures by source IP | In a separate rolling 24-hour query, the largest source-IP count was **3,063**. I also recorded the sampled target account names and the first and last timestamps for each source. |
 | Review successful network logons | A targeted Event ID 4624, Logon Type 3 query returned one **ANONYMOUS LOGON** record from a different source IP than the 855-event burst. Its relationship to the broader failed activity remained unverified. |
 
+![Sentinel KQL query returning 15,203 Event ID 4625 records for the lab VM in the last 24 hours](sentinel-24-hour-count.png)
+
 [Failed logons by computer](failed-logons-by-computer.kql) reproduces the host aggregation. Select a 24-hour interval with lab data in the Logs time picker.
 
 I used a GeoIP watchlist to enrich source addresses and summarised failures by reported city and country before plotting the workbook. GeoIP estimates where an IP address is registered or observed. The lookup alone cannot establish who initiated the traffic or where they were located.
@@ -42,6 +44,8 @@ I used a GeoIP watchlist to enrich source addresses and summarised failures by r
 I enabled a medium-severity scheduled analytics rule for Event ID 4625 and Logon Type 3. It looked for **20 or more failures per source IP and computer** in a ten-minute lookback, ran every five minutes, and was mapped to MITRE ATT&CK **T1110**.
 
 In a separate historical KQL test, I grouped network failures into five-minute buckets. The largest bucket held **855 failures from one source IP**, beginning at **06:35 UTC on 20 October 2026**. This result exceeded the detection threshold. The validation measured historical query matches. Scheduled alert delivery was outside the scope of that test.
+
+![Historical Sentinel KQL result showing 855 failures in the five-minute bucket beginning at 06:35 UTC, with the source IP masked](sentinel-five-minute-burst.png)
 
 [Historical five-minute validation query](failed-network-logons.kql) is adapted from the screenshot for reuse. Set the host and time interval before running it.
 
