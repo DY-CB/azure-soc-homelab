@@ -1,0 +1,10 @@
+// Historical validation. Select an interval in the Logs time picker
+// and replace the computer name with your lab host.
+let labComputer = "Labuser";
+SecurityEvent
+| where Computer =~ labComputer
+| where EventID == 4625 and LogonType == 3
+| where isnotempty(IpAddress)
+| summarize FailedAttempts = count() by IpAddress, WindowStart = bin(TimeGenerated, 5m)
+| where FailedAttempts >= 20
+| top 20 by FailedAttempts desc

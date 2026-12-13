@@ -1,0 +1,5 @@
+// Select a 24-hour interval with lab data in the Logs time picker.
+SecurityEvent
+| where EventID == 4625
+| summarize FailedLogons = count() by Computer
+| order by FailedLogons desc
