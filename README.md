@@ -41,13 +41,13 @@ I used a GeoIP watchlist to enrich source addresses and summarised failures by r
 
 I enabled a medium-severity scheduled analytics rule for Event ID 4625 and Logon Type 3. It looked for **20 or more failures per source IP and computer** in a ten-minute lookback, ran every five minutes, and was mapped to MITRE ATT&CK **T1110**.
 
-In a separate historical KQL test, I grouped network failures into five-minute buckets. The largest bucket held **855 failures from one source IP**, beginning at **06:35 UTC on 20 October 2026**. This result exceeded the detection threshold. Scheduled execution and alert or incident creation remained unverified.
+In a separate historical KQL test, I grouped network failures into five-minute buckets. The largest bucket held **855 failures from one source IP**, beginning at **06:35 UTC on 20 October 2026**. This result exceeded the detection threshold. The validation measured historical query matches. Scheduled alert delivery was outside the scope of that test.
 
 [Historical five-minute validation query](failed-network-logons.kql) is adapted from the screenshot for reuse. Set the host and time interval before running it.
 
-## What I would investigate next
+## Conclusion
 
-I would correlate successful and failed logons by host, source IP, account and time, then check supporting host activity before deciding whether to escalate. The observed failures warrant investigation. Unauthorised access remained unconfirmed.
+I used Windows event logs, KQL, and GeoIP enrichment to trace failed authentication activity from the host to a Sentinel workbook. The historical test identified a burst of **855 failed network logons from one source IP in five minutes**, above the rule’s 20-event threshold. The evidence establishes repeated failed authentication. Unauthorised access was unconfirmed.
 
 ## References
 
